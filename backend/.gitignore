@@ -1,0 +1,12 @@
+.env
+*.db
+*.db.key
+*.db.anchor
+*.db.anchor.tmp
+__pycache__/
+.venv/
+.pytest_cache/
+sandbox/outbox/*
+!sandbox/outbox/.gitkeep
+sandbox/company.db
+eval/results.json

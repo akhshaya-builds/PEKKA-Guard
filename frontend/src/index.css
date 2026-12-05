@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { color-scheme: dark; scrollbar-gutter: stable; }
+  body { font-feature-settings: 'ss01', 'cv11'; }
+  ::selection { background: rgba(139, 92, 246, 0.35); }
+  :focus-visible { outline: 2px solid #A78BFA; outline-offset: 2px; border-radius: 6px; }
+  * { scrollbar-width: thin; scrollbar-color: #2F2F3B transparent; }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-xl border border-line bg-surface;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-primary { @apply btn bg-fg text-ink hover:bg-white; }
+  .btn-brand { @apply btn bg-brand text-white hover:bg-brand-soft; }
+  .btn-ghost { @apply btn border border-line text-fg hover:border-line-strong hover:bg-raised; }
+  /* logo tile: dark violet glass with a lit top edge */
+  .logo-tile {
+    background:
+      linear-gradient(160deg, #1C1630, #0E0C17 70%) padding-box,
+      linear-gradient(160deg, rgba(196,181,253,0.55), rgba(139,92,246,0.12) 45%, rgba(91,48,201,0.4)) border-box;
+    border: 1px solid transparent;
+    box-shadow: 0 6px 18px -8px rgba(139,92,246,0.65), inset 0 1px 0 rgba(255,255,255,0.06);
+  }
+  /* loading placeholder with a slow light sweep */
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+    background: #1A1A23;
+  }
+  .skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(167,139,250,0.13), transparent);
+    transform: translateX(-100%);
+    animation: shimmer 1.5s ease-in-out infinite;
+  }
+  .page-enter { animation: pageEnter 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-xs font-medium; }
+}
+
+@keyframes shimmer { to { transform: translateX(100%); } }
+/* no transform in the end state: it would re-anchor sticky and fixed children */
+@keyframes pageEnter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* subtle grain + grid used on landing */
+.grid-fade {
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 75%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
